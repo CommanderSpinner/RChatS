@@ -40,8 +40,20 @@ function chatInsertMessages(messages) {
 
         const line = document.createElement("div");
         line.className = "mb-1 text-white";
-        line.textContent = `${uid}: ${content}`;
 
+        let color = "";
+
+        if (uid == getCookie("userid")) {
+            color = "text-primary";
+        } else {
+            color = "text-secondary"
+        }
+
+        const uidSpan = document.createElement("span");
+        uidSpan.className = "font-bold" + " " + color;
+        uidSpan.textContent = `${uid}: `;
+
+        line.append(uidSpan, content);
         chatBox.appendChild(line);
     }
 
