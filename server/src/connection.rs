@@ -1,6 +1,7 @@
 use sqlx::{PgPool, Error, Row};
 use sqlx::Postgres;
 use sqlx::migrate::MigrateDatabase;
+use common::{ClientMessage, warning_println};
 
 use argon2::{
     password_hash::{
@@ -110,9 +111,13 @@ impl Connection {
 }
 
     pub async fn create_message(&self, m: &common::create_message) -> Result<(), Error> {
-        let from_uid = self.get_uid(&m.username).await?;
-        let to_uid = self.get_uid(&m.to).await?;
-        let cid = self.get_cid(from_uid, to_uid).await?;
+        let from_uid = self.get_uid(&m.username).await
+            .map_err(|e| { warning_println!("failed getting from_uid for '{}': {}", m.username, e); e })?;
+
+        let to_uid = m.to.parse().unwrap_or(0);
+
+        let cid = self.get_cid(from_uid, to_uid).await
+            .map_err(|e| { warning_println!("failed getting cid for ({}, {}): {}", from_uid, to_uid, e); e })?;
 
         let url: String = "files/chat_data/".to_string() + &m.username.to_string();
 
