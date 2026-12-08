@@ -1,0 +1,10 @@
+[rchats]
+port = 8080
+webinterface = true
+
+[database]
+user = "admin"
+password = "securepasswd123"
+host = "localhost"
+port = 5432
+dbname = "rchats"
