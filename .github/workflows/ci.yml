@@ -1,9 +1,9 @@
-name: rchats_server (every push)
+name: rchats_server
 
 on:
   push:
-    branches-ignore:
-      - master
+    branches:
+      - '**'
 
 jobs:
   build:
@@ -34,4 +34,4 @@ jobs:
           file: ./Dockerfile.server
           network: host
           push: true
-          tags: ghcr.io/commanderspinner/rchats_server:latest
+          tags: ghcr.io/commanderspinner/rchats_server:${{ github.ref == 'refs/heads/master' && 'stable' || 'latest' }}
