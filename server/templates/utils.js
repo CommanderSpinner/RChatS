@@ -8,6 +8,8 @@ chat_partner
 
 */
 
+var recieved_messages = [];
+
 function getCookie(name) {
   const cookies = document.cookie.split("; ");
 
@@ -125,7 +127,8 @@ class ChatSocket {
       });
     } else if (data.type === "Messages") {
       console.log(data.data);
-      chatInsertMessages(data.data);
+      recieved_messages = data.data;
+      chatInsertMessages(recieved_messages);
     }
   }
 
