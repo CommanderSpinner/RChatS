@@ -24,6 +24,9 @@ document.getElementById("chatForm").addEventListener("submit", async function (e
 });
 
 function chatInsertMessages(messages) {
+
+    console.log("inserting messages into chat");
+
     const chatBox = document.getElementById("chat-box");
     chatBox.innerHTML = "";
 
