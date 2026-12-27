@@ -88,6 +88,14 @@
         if (uid_paragraph) {
             uid_paragraph.textContent = "User ID: " + getCookie("userid");;
         }
+
+
+    {% if site_content == "interface" %}
+        // polling procedure
+        const intervalId = window.setInterval(() => {
+            chatInsertMessages(recieved_messages);
+        }, 3000);
+    {% endif %}
     </script>
 </body>
 </html>
