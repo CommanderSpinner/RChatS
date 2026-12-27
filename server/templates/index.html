@@ -94,6 +94,18 @@
         // polling procedure
         const intervalId = window.setInterval(() => {
             chatInsertMessages(recieved_messages);
+            const partnerId = getCookie("chat_partner");
+            if (!partnerId) return false;
+
+            const btn = document.querySelector(
+                `#new_contacts button[data-contact-id="${CSS.escape(partnerId)}"]`
+            );
+            if (!btn) return false;
+
+            btn.click();
+            return true;
+            
+            console.log("polling");
         }, 3000);
     {% endif %}
     </script>
