@@ -94,7 +94,7 @@ async fn handle_socket(mut socket: WebSocket, conn: Arc<Connection>) {
 
                         common::debug_println!("cid: {:?}", &cid);
 
-                        match conn.read_messages_from_chat(cid, 10).await { // loading 10 messages for now change later !!!!!
+                        match conn.read_messages_from_chat(cid, 2500).await { // loading 2500 messages for now change later !!!!!
                             Ok(messages) => {
                                 common::debug_println!("loaded {} messages", messages.len());
                                 
