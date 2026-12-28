@@ -128,7 +128,7 @@ class ChatSocket {
     } else if (data.type === "Messages") {
       console.log(data.data);
       recieved_messages = data.data;
-      chatInsertMessages(recieved_messages);
+      load_messages_and_last_partner();
     }
   }
 
@@ -141,3 +141,15 @@ class ChatSocket {
 
 const chat = new ChatSocket();
 
+function load_messages_and_last_partner() {
+  chatInsertMessages(recieved_messages);
+  const partnerId = getCookie("chat_partner");
+  if (!partnerId) return false;
+
+  const btn = document.querySelector(
+    `#new_contacts button[data-contact-id="${CSS.escape(partnerId)}"]`
+  );
+  if (!btn) return false;
+
+  btn.click();
+}
